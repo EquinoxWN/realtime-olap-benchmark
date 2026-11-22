@@ -24,3 +24,11 @@ results/ci/
 results/servers/
 *.duckdb
 *.duckdb.wal
+
+# Secrets
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.tfstate
