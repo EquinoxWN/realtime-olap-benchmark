@@ -32,6 +32,12 @@ all answers equal across engines:
 | StarRocks 4.1.6 | 30.0 ms (13/13 ok) | 19.8 ms (8/8 ok) |
 | DuckDB 2.0.0 | 3.0 ms (13/13 ok) | 3.6 ms (8/8 ok) |
 
+**Known issues.** Since 2026-11-22 the Doris front end exits at startup on the GitHub runner
+(`NoClassDefFoundError: Could not initialize class com.sleepycat.je.utilint.JVMSystemUtils`),
+with the same digest-pinned images and code as the last green run on 2026-11-08. The Doris step
+is marked allowed to fail until this is fixed; ClickHouse, StarRocks and DuckDB still gate CI.
+The Doris numbers above are from the earlier green run.
+
 These are small-scale (SF 0.1) numbers from a shared CI runner with default settings: they show
 the harness works end to end, not which engine is faster at production scale. See
 [Tests and results](#tests-and-results).

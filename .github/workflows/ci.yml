@@ -71,7 +71,20 @@ jobs:
           olapbench gen --suite ssb --sf "$SF" --out data/ssb
           olapbench gen --suite tpch --sf "$SF" --out data/tpch
       - name: Server engines, one at a time
-        run: bash scripts/bench_servers.sh data results/ci clickhouse doris starrocks
+        run: bash scripts/bench_servers.sh data results/ci clickhouse starrocks
+      # Allowed to fail since 2026-11-22: the Doris FE exits at startup on the current runner
+      # (NoClassDefFoundError in com.sleepycat.je.utilint.JVMSystemUtils). Its results join the
+      # report only when the run succeeds. See README, "Known issues".
+      - name: Doris (allowed to fail)
+        id: doris
+        if: always()
+        continue-on-error: true
+        run: |
+          bash scripts/bench_servers.sh data results/doris doris
+          cp results/doris/doris-*.json results/ci/
+      - name: Doris outcome
+        if: always()
+        run: echo "::warning title=Doris::Doris step ${{ steps.doris.outcome }} (allowed to fail, see README Known issues)"
       - name: DuckDB
         if: always()
         run: |
